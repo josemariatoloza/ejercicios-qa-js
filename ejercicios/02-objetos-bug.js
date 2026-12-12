@@ -15,20 +15,56 @@ const bug = {
 // 1) Usando DESTRUCTURING, devolvé un texto con este formato exacto:
 //    "[BUG-101] El botón Guardar no responde (alta)"
 function resumenBug(reporte) {
-  // TODO
+  const { id, titulo, severidad} = reporte;
+  return `[${id}] ${titulo} (${severidad})`;
+   
 }
 
 // 2) Devolvé un objeto NUEVO, igual al recibido pero con el estado cambiado.
 //    Importante: NO modifiques el original. Pista: { ...reporte, estado: ... }
 function cambiarEstado(reporte, nuevoEstado) {
-  // TODO
+  
+  const cambioEstado = {...reporte, estado: nuevoEstado};
+  return cambioEstado;
+  
 }
 
 // 3) Un reporte válido necesita: id, titulo, severidad y pasos (con al menos 1 paso).
 //    Devolvé un array con los nombres de los campos que FALTAN o están vacíos.
 //    Si está todo bien, devolvé [].
 function camposFaltantes(reporte) {
-  // TODO
+    // const {id, titulo, severidad, pasos} = reporte;
+    // const faltantes = [];
+    // if(!id){
+    //     faltantes.push('id');
+    // }
+    // if (!titulo) {
+    //     faltantes.push('titulo');
+    // }
+    // if (!severidad) {
+    //     faltantes.push('severidad');
+    // }
+    // if (!pasos || pasos.length === 0) {
+    //     faltantes.push('pasos');
+    // }
+
+    // return faltantes;
+
+    // Manera más limpia de hacer usando forEach
+    const { pasos } = reporte; 
+    const faltantes = [], 
+          campos = ['id', 'titulo', 'severidad'];
+    campos.forEach( campo => {
+      if(!reporte[campo]){
+        faltantes.push(campo);
+      }
+    })
+    if(!pasos || pasos.length === 0){
+      faltantes.push('pasos');
+    }
+
+    return faltantes;
+
 }
 
 // ---------- Tests ----------
