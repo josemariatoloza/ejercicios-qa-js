@@ -38,7 +38,7 @@ function emailValido(email) {
 //    Pista: /[0-9]/.test(texto) y /[A-Z]/.test(texto) devuelven true o false.
 function erroresPassword(password) {
   const errores = [];
-  if((password.length < 8 || password.length > 20)){
+  if(password.length < 8 || password.length > 20){
     errores.push('largo');
   } 
   
