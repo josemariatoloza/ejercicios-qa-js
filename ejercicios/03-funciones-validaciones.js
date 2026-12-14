@@ -13,7 +13,20 @@ const { verificar, resumen } = require('../verificar');
 //    - después del "@" hay al menos un "."
 //    Devolvé true o false.
 function emailValido(email) {
-  // TODO
+  //Estamos limpiando el email por si tiene espacios delante y al final de la cadena de texto
+  const emailSinEspacios = email.trim();
+
+  // Acá decimos que si el mail recibido está vacío entonces que me devuelva un false. ANOTACIÖN: no se puede hacer .trim() sobre algo que no existe
+  if(!emailSinEspacios) return false;           
+  
+  // Creamos una variable donde se almacene el resultado de aplicar la función split al email recibido, y que me cree un array con los valores que hay en el email
+  const prueba = emailSinEspacios.split('@');      
+
+  // Un email válido tiene exactamente un @, entonces al separarlo quedan exactamente 2 partes: lo de antes y lo de después del @. Si quedan 1 (sin @) o 3 o más (varios @), no es válido.
+  if (prueba.length !== 2) return false;           
+  
+  // Finalmente retornamos true o false (valor que nos da includes()) si el elemento del array que armamos con split en la posición 1 contiene o no un punto.  
+  return prueba[1].includes('.');                
 }
 
 // 2) Una contraseña es válida si:
@@ -24,7 +37,20 @@ function emailValido(email) {
 //    'largo', 'numero', 'mayuscula'. Si es válida, devolvé [].
 //    Pista: /[0-9]/.test(texto) y /[A-Z]/.test(texto) devuelven true o false.
 function erroresPassword(password) {
-  // TODO
+  const errores = [];
+  if((password.length < 8 || password.length > 20)){
+    errores.push('largo');
+  } 
+  
+  if(!/[0-9]/.test(password)){
+    errores.push('numero');
+  }
+    
+  if (!/[A-Z]/.test(password)){
+    errores.push('mayuscula');
+  }
+  
+  return errores;
 }
 
 // ---------- Tests ----------
@@ -35,6 +61,7 @@ verificar('Email solo espacios', emailValido('   '), false);
 verificar('Email sin @', emailValido('josemail.com'), false);
 verificar('Email con dos @', emailValido('jose@@mail.com'), false);
 verificar('Email sin punto después del @', emailValido('jose@mail'), false);
+verificar('Email con @ al final del dominio', emailValido('jose@mail.com@hack'), false); //Agregado por mí
 
 // Contraseñas: valores frontera del largo
 verificar('7 caracteres (frontera inferior - 1)', erroresPassword('Abcdef1'), ['largo']);
