@@ -9,20 +9,32 @@ const { verificar, resumen } = require('../verificar');
 //    - Si explota, devolvé { ok: false, error: 'JSON inválido' }
 //    Pista: el JSON.parse va DENTRO del try.
 function parsearRespuesta(texto) {
-  // TODO
+  try{
+    return {ok: true, datos: JSON.parse(texto)};
+  } catch(error){
+    return {ok: false, error: 'JSON inválido'};
+  }
 }
 
 // 2) Devolvé el valor de un campo del objeto. Si el campo NO existe,
 //    lanzá un error con: throw new Error(`Falta el campo: ${campo}`)
 function campoObligatorio(objeto, campo) {
-  // TODO
+  if(!(campo in objeto)){
+    throw new Error(`Falta el campo: ${campo}`);
+  }
+
+  return objeto[campo];
 }
 
 // 3) Usá campoObligatorio dentro de un try/catch:
 //    - si el campo existe, devolvé su valor
 //    - si se lanzó el error, devolvé el MENSAJE del error (error.message)
 function leerCampoSeguro(objeto, campo) {
-  // TODO
+  try{
+    return campoObligatorio(objeto, campo);
+  }catch(error){
+    return error.message;
+  }
 }
 
 // ---------- Tests ----------
@@ -34,4 +46,7 @@ const usuario = { id: 7, email: 'ana@mail.com' };
 verificar('Campo que existe', campoObligatorio(usuario, 'email'), 'ana@mail.com');
 verificar('Leer campo seguro que existe', leerCampoSeguro(usuario, 'id'), 7);
 verificar('Leer campo seguro que NO existe', leerCampoSeguro(usuario, 'telefono'), 'Falta el campo: telefono');
+const raro = { id: 0, apodo: '' };
+verificar('Campo con valor 0 existe', campoObligatorio(raro, 'id'), 0); //Agregado 
+verificar('Campo con string vacío existe', campoObligatorio(raro, 'apodo'), ''); //Agregado
 resumen();
