@@ -32,13 +32,39 @@ class AppSimulada {
 //    - obtenerMensaje(): devuelve this.app.mensaje
 //    - login(usuario, password): hace los 3 pasos juntos (completa ambos campos e ingresa)
 class LoginPage {
-  // TODO
+  constructor(app) {
+    this.app = app;
+  }
+
+  completarUsuario(texto){
+    this.app.escribir('usuario', texto);
+  }
+
+  completarPassword(texto){
+    this.app.escribir('password', texto);
+  }
+
+  ingresar(){
+    this.app.clickIngresar();
+  }
+
+  obtenerMensaje(){
+    return this.app.mensaje;
+  }
+
+  login(usuario, password){
+    this.completarUsuario(usuario);
+    this.completarPassword(password);
+    this.ingresar();
+  }
 }
 
 // 2) Creá la clase LoginAdminPage que HEREDE de LoginPage (extends)
 //    y agregue el método loginComoAdmin(), que llama a this.login('admin', 'Secreta123').
 class LoginAdminPage extends LoginPage {
-  // TODO
+  loginComoAdmin(){
+    this.login('admin', 'Secreta123');
+  }
 }
 
 // ---------- Tests ----------
