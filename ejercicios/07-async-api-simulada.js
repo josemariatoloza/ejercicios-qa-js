@@ -28,21 +28,32 @@ function apiSimulada(ruta) {
 // 1) Pedí '/usuarios/' + id con await y devolvé SOLO el nombre del usuario.
 //    Si el status no es 200, devolvé null.
 async function obtenerNombre(id) {
-  // TODO
+  const ruta = `/usuarios/${id}`;
+  const respuesta = await apiSimulada(ruta);
+  if(respuesta.status !== 200) return null;
+  return respuesta.body.nombre;
 }
 
 // 2) Pedí la ruta con await dentro de un try/catch:
 //    - si responde, devolvé el status (un número)
 //    - si la promesa se rechaza (error), devolvé 'error de red'
 async function statusSeguro(ruta) {
-  // TODO
+  try{
+    const respuesta = await apiSimulada(ruta);
+    return respuesta.status;
+  } catch( error ){
+    return 'error de red';
+  }
 }
 
 // 3) Recibís un array de rutas. Pedilas TODAS EN PARALELO con Promise.all
 //    y devolvé un array solo con los status, en el mismo orden.
 //    Pista: rutas.map(ruta => apiSimulada(ruta)) te da un array de promesas.
 async function statusDeTodas(rutas) {
-  // TODO
+  
+  const promesas = rutas.map( ruta => apiSimulada(ruta));
+  const resultados = await Promise.all(promesas);
+  return resultados.map(respuesta => respuesta.status);
 }
 
 // ---------- Tests (fijate que también usan await) ----------

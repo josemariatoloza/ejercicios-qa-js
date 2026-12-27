@@ -13,19 +13,31 @@ const BASE = 'https://jsonplaceholder.typicode.com';
 // 1) Hacé GET a BASE + '/users/' + id y devolvé el status (número).
 //    Pista: const respuesta = await fetch(url); respuesta.status
 async function statusUsuario(id) {
-  // TODO
+  const respuesta = await fetch(`${BASE}/users/${id}`);
+  return respuesta.status;   
+
 }
 
 // 2) Hacé GET a BASE + '/users/1', convertí el body con await respuesta.json()
 //    y devolvé un objeto con: { nombre, emailTieneArroba }
 //    donde nombre es data.name y emailTieneArroba es true/false según data.email incluya '@'.
 async function datosUsuario1() {
-  // TODO
+  const respuesta = await fetch(`${BASE}/users/1`);
+  if(!respuesta.ok) return null; 
+  const data = await respuesta.json();
+  return {
+    nombre: data.name,
+    emailTieneArroba: data.email.includes('@')
+  };
+  
 }
 
 // 3) Hacé GET a BASE + '/users' y devolvé cuántos usuarios vinieron (largo del array).
 async function cantidadUsuarios() {
-  // TODO
+  const respuesta = await fetch(`${BASE}/users`);
+  if(!respuesta.ok) return null; 
+  const data = await respuesta.json();
+  return data.length;
 }
 
 // 4) Hacé POST a BASE + '/posts' enviando un JSON y devolvé el status.
@@ -36,7 +48,14 @@ async function cantidadUsuarios() {
 //      body: JSON.stringify({ title: 'Hola', body: 'Prueba', userId: 1 }),
 //    });
 async function crearPost() {
-  // TODO
+  const respuesta = await fetch(`${BASE}/posts`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'Hola', body: 'Prueba', userId: 1})
+    }
+  );
+  return respuesta.status;
 }
 
 // ---------- Tests ----------
