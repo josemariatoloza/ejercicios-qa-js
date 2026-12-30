@@ -43,35 +43,48 @@ function precioDe(producto) {
 // Ejemplo:  async function f() { await esperar(100); return 'listo'; }
 // Tarea: esperá 100 ms con esperar(100) y después devolvé 'hola'.
 async function decirHola() {
-  // TODO
+  await esperar(100);
+  return 'hola';
 }
 
 // NIVEL 2 — Esperar algo y USAR lo que llega
 // Ejemplo:  const valor = await algoLento();  →  ahora 'valor' es el dato real
 // Tarea: pedí el precio con pedirPrecio() y devolvelo con IVA (multiplicado por 1.21).
 async function precioConIva() {
-  // TODO
+  const precio = await pedirPrecio();
+  return precio * 1.21;
 }
 
 // NIVEL 3 — Dos esperas en SECUENCIA (la segunda necesita el dato de la primera)
 // Tarea: pedí el usuario con pedirUsuario(), y con SU id pedí sus pedidos con pedirPedidos(id).
 //        Devolvé cuántos pedidos tiene (el largo del array).
 async function cantidadDePedidos() {
-  // TODO
+  const usuario = await pedirUsuario();
+  const pedidos = await pedirPedidos(usuario.id);
+  return pedidos.length;
 }
 
 // NIVEL 4 — Una espera que puede FALLAR (try/catch)
 // Tarea: pedí el stock con pedirStock(producto).
 //        Si responde, devolvé true. Si se rechaza, devolvé false.
 async function hayStock(producto) {
-  // TODO
+  
+
+  try {
+    await pedirStock(producto);
+    return true;
+  } catch (error) {
+    return false;
+  }
 }
 
 // NIVEL 5 — Muchas esperas en PARALELO (Promise.all + map)
 // Tarea: recibís un array de productos. Pedí el precio de todos a la vez con precioDe
 //        y devolvé el array de precios, en el mismo orden.
 async function preciosDe(productos) {
-  // TODO
+  const elementos = productos.map( elemento => precioDe(elemento))
+  const precios = await Promise.all(elementos);
+  return precios;
 }
 
 // NIVEL 6 — Todo junto: total de un carrito
@@ -81,7 +94,19 @@ async function preciosDe(productos) {
 //   3. Si algún producto no existe (precioDe se rechaza), devolvé 'error en el carrito'.
 // Pista: después del Promise.all, los precios quedan en el mismo orden que los items.
 async function totalCarrito(items) {
-  // TODO
+  try {
+    const promesas = items.map(item => precioDe(item.producto));
+    const precios = await Promise.all(promesas);
+
+    const total = items.reduce((acc, item, i) => {
+      return acc + precios[i] * item.cantidad;
+    }, 0);
+
+    return total;
+
+  } catch (error) {
+    return 'error en el carrito';
+  }
 }
 
 // ---------- Tests ----------
